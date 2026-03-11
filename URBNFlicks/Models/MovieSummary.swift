@@ -1,10 +1,3 @@
-//
-//  MovieSummary.swift
-//  URBNFlicks
-//
-//  Created by URBN
-//
-
 import Foundation
 
 struct MovieList: Decodable {
@@ -29,4 +22,29 @@ struct MovieSummary: Decodable {
     let video: Bool
     let vote_average: Double
     let vote_count: Int
+}
+
+extension MovieSummary {
+    var releaseYearText: String {
+        String(release_date.prefix(4))
+    }
+}
+
+struct MovieDetailResponse: Decodable {
+    let id: Int
+    let title: String
+    let overview: String
+    let poster_path: String?
+    let release_date: String
+    let vote_average: Double
+    let vote_count: Int
+    let credits: MovieCredits
+}
+
+struct MovieCredits: Decodable {
+    let cast: [MovieCastMember]
+}
+
+struct MovieCastMember: Decodable {
+    let name: String
 }
